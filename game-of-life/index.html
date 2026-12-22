@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Game of Life</title>
+
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <main class="container">
+        <header class="header">
+            <div class="brand">
+                <div class="logo">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div>
+                    <h1>Game of Life</h1>
+                    <p>Conway's Cellular Automaton</p>
+                </div>
+            </div>
+
+            <div class="status" id="status">
+                <span class="status-dot"></span>
+                <span id="status-text">Paused</span>
+            </div>
+        </header>
+
+        <div class="game-layout">
+            <section class="board-section">
+                <div class="board-header">
+                    <span>Simulation</span>
+                    <span id="grid-info">40 × 40</span>
+                </div>
+
+                <canvas id="game-board"></canvas>
+
+                <div class="board-footer">
+                    <span>Click or drag to draw cells</span>
+                    <span>Space to play / pause</span>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <section class="panel">
+                    <h2>Statistics</h2>
+
+                    <div class="statistics">
+                        <div class="stat">
+                            <span>Generation</span>
+                            <strong id="generation">0</strong>
+                        </div>
+
+                        <div class="stat">
+                            <span>Alive Cells</span>
+                            <strong id="alive-cells">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="population">
+                        <div class="population-header">
+                            <span>Population</span>
+                            <span id="population">0%</span>
+                        </div>
+
+                        <div class="progress-bar">
+                            <div id="progress"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <h2>Controls</h2>
+
+                    <button class="btn primary" id="start-btn">
+                        ▶ Start Simulation
+                    </button>
+
+                    <div class="button-group">
+                        <button class="btn" id="next-btn">
+                            Next Step
+                        </button>
+
+                        <button class="btn" id="random-btn">
+                            Random
+                        </button>
+                    </div>
+
+                    <button class="btn danger" id="clear-btn">
+                        Clear Board
+                    </button>
+                </section>
+
+                <section class="panel">
+                    <h2>Settings</h2>
+
+                    <div class="setting-header">
+                        <label for="speed">Speed</label>
+                        <span id="speed-value">5 gen/s</span>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="speed"
+                        min="1"
+                        max="30"
+                        value="5"
+                    >
+
+                    <div class="setting-header">
+                        <label for="grid-size">Grid Size</label>
+
+                        <select id="grid-size">
+                            <option value="20">20 × 20</option>
+                            <option value="40" selected>40 × 40</option>
+                            <option value="60">60 × 60</option>
+                            <option value="80">80 × 80</option>
+                            <option value="100">100 × 100</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <h2>Patterns</h2>
+
+                    <div class="patterns">
+                        <button class="btn" data-pattern="glider">
+                            Glider
+                        </button>
+
+                        <button class="btn" data-pattern="blinker">
+                            Blinker
+                        </button>
+
+                        <button class="btn" data-pattern="beacon">
+                            Beacon
+                        </button>
+
+                        <button class="btn" data-pattern="toad">
+                            Toad
+                        </button>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+        <footer>
+            <span>Conway's Game of Life</span>
+            <span>Built with JavaScript & Canvas</span>
+        </footer>
+    </main>
+
+    <script type="module" src="./js/main.js"></script>
+</body>
+</html>
