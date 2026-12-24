@@ -1,26 +1,43 @@
 export default class CandidateGenerator {
-    generate() {
-        const candidates = [];
+    static #candidates = null;
 
-        for (let i = 0; i <= 9; i++) {
-            for (let j = 0; j <= 9; j++) {
-                for (let k = 0; k <= 9; k++) {
-                    for (let l = 0; l <= 9; l++) {
-                        if (
-                            i !== j &&
-                            i !== k &&
-                            i !== l &&
-                            j !== k &&
-                            j !== l &&
-                            k !== l
-                        ) {
-                            candidates.push(`${i}${j}${k}${l}`);
-                        }
-                    }
-                }
+    // Generate all two-digit pairs with distinct digits.
+    #generatePairs() {
+        const pairs = [];
+
+        for (let i = 0; i < 10; ++i) {
+            for (let j = 0; j < 10; ++j) {
+                if (i === j) continue;
+
+                pairs.push({
+                    value: `${i}${j}`,
+                    mask: (1 << i) | (1 << j)
+                });
             }
         }
 
-        return candidates;
+        return pairs;
+    }
+
+    // Combine pairs that have no digits in common.
+    generate() {
+        if (CandidateGenerator.#candidates !== null) {
+            return [...CandidateGenerator.#candidates];
+        }
+
+        const pairs = this.#generatePairs();
+        const candidates = [];
+
+        for (const first of pairs) {
+            for (const second of pairs) {
+                if (first.mask & second.mask) continue;
+
+                candidates.push(first.value + second.value);
+            }
+        }
+
+        CandidateGenerator.#candidates = candidates;
+
+        return [...candidates];
     }
 }

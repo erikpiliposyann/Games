@@ -1,179 +1,71 @@
+import ComputerUI from "./ComputerUI.js";
+import PlayerUI from "./PlayerUI.js";
+import MultiplayerUI from "./MultiplayerUI.js";
 
-import Game from '../models/Game.js';
-
-class GameUI {
+export default class GameUI {
     constructor() {
-        // DOM elements
-        this.guessElement = document.querySelector('#guess');
-        this.attemptsElement = document.querySelector('#attempts');
-        this.bullsElement = document.querySelector('#bulls');
-        this.cowsElement = document.querySelector('#cows');
+        this.container = document.getElementById("game-content");
 
-        this.submitFeedbackButton = document.querySelector('#submit-feedback');
-        this.restartButton = document.querySelector('#restart');
+        this.modeButtons = document.querySelectorAll(".mode-button");
+        this.restartButton = document.getElementById("restart");
 
-        this.messageElement = document.querySelector('#message');
+        this.currentMode = "computer";
+        this.currentUI = null;
 
-        this.historyListElement = document.querySelector('#history-list');
-        this.historyCountElement = document.querySelector('#history-count');
-        this.emptyHistoryElement = document.querySelector('#empty-history');
-
-        this.gameStatusElement = document.querySelector('#game-status');
-
-        // Game instance
-        this.game = new Game();
-
-        // Initialize game
         this.initialize();
-
-        // Event listeners
-        this.addEventListeners();
     }
 
     initialize() {
-        this.renderGuess();
-        this.renderAttempts();
-        this.renderHistory();
-        this.renderGameStatus();
+        this.bindEvents();
+        this.loadMode(this.currentMode);
     }
 
-    addEventListeners() {
-        this.submitFeedbackButton.addEventListener(
-            'click',
-            () => this.handleSubmitFeedback()
-        );
+    // Create the interface for the selected game mode.
+    loadMode(mode) {
+        this.currentMode = mode;
 
-        this.restartButton.addEventListener(
-            'click',
-            () => this.handleRestart()
-        );
+        this.container.innerHTML = "";
 
-        this.bullsElement.addEventListener('keydown', event => {
-            if (event.key === 'Enter') {
-                this.handleSubmitFeedback();
-            }
+        this.modeButtons.forEach(button => {
+            const isActive = button.dataset.mode === mode;
+
+            button.classList.toggle("active", isActive);
+            button.setAttribute("aria-pressed", isActive);
         });
 
-        this.cowsElement.addEventListener('keydown', event => {
-            if (event.key === 'Enter') {
-                this.handleSubmitFeedback();
-            }
-        });
-    }
+        switch (mode) {
+            case "computer":
+                this.currentUI = new ComputerUI(this.container);
+                break;
 
-    handleSubmitFeedback() {
-        const bulls = Number(this.bullsElement.value);
-        const cows = Number(this.cowsElement.value);
+            case "player":
+                this.currentUI = new PlayerUI(this.container);
+                break;
 
-        if (
-            this.bullsElement.value.trim() === '' ||
-            this.cowsElement.value.trim() === ''
-        ) {
-            this.showMessage('Please enter both Bulls and Cows.');
-            return;
+            case "multiplayer":
+                this.currentUI = new MultiplayerUI(this.container);
+                break;
         }
-
-        const result = this.game.submitFeedback(bulls, cows);
-
-        if (!result.success) {
-            this.showMessage(result.message);
-            return;
-        }
-
-        this.renderHistory();
-        this.clearInputs();
-        this.showMessage(result.message);
-
-        if (result.gameOver) {
-            this.handleGameOver(result);
-            return;
-        }
-
-        this.game.getNextGuess();
-
-        this.renderGuess();
-        this.renderAttempts();
     }
 
-    handleGameOver(result) {
-        this.renderGameStatus();
-
-        this.guessElement.textContent = this.game.getCurrentGuess();
-
-        if (result.won) {
-            this.gameStatusElement.textContent = 'WON';
-        } else {
-            this.gameStatusElement.textContent = 'GAME OVER';
-        }
-
-        this.submitFeedbackButton.disabled = true;
-        this.bullsElement.disabled = true;
-        this.cowsElement.disabled = true;
+    // Restart the current game mode.
+    restart() {
+        this.loadMode(this.currentMode);
     }
 
-    handleRestart() {
-        this.game.start();
+    bindEvents() {
+        this.modeButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const mode = button.dataset.mode;
 
-        this.submitFeedbackButton.disabled = false;
-        this.bullsElement.disabled = false;
-        this.cowsElement.disabled = false;
-
-        this.clearInputs();
-
-        this.messageElement.textContent = '';
-
-        this.initialize();
-    }
-
-    renderGuess() {
-        this.guessElement.textContent = this.game.getCurrentGuess() || '----';
-    }
-
-    renderAttempts() {
-        this.attemptsElement.textContent = this.game.getAttempts();
-    }
-
-    renderHistory() {
-        const history = this.game.getHistory();
-
-        this.historyListElement.innerHTML = '';
-
-        history.forEach((item, index) => {
-            const listItem = document.createElement('li');
-
-            const guess = document.createElement('strong');
-            guess.textContent = item.guess;
-
-            const feedback = document.createElement('span');
-            feedback.textContent =
-                `Bulls: ${item.bulls} | Cows: ${item.cows}`;
-
-            const attempt = document.createElement('span');
-            attempt.textContent = `#${index + 1}`;
-
-            listItem.append(attempt, guess, feedback);
-
-            this.historyListElement.appendChild(listItem);
+                if (mode !== this.currentMode) {
+                    this.loadMode(mode);
+                }
+            });
         });
 
-        this.historyCountElement.textContent =
-            `${history.length} GUESSES`;
-
-        this.emptyHistoryElement.hidden = history.length > 0;
-    }
-
-    renderGameStatus() {
-        this.gameStatusElement.textContent = 'PLAYING';
-    }
-
-    clearInputs() {
-        this.bullsElement.value = '';
-        this.cowsElement.value = '';
-    }
-
-    showMessage(message) {
-        this.messageElement.textContent = message;
+        this.restartButton.addEventListener("click", () => {
+            this.restart();
+        });
     }
 }
-
-export default GameUI;

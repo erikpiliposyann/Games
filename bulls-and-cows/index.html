@@ -3,113 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b1120">
+    <meta name="theme-color" content="#080d19">
 
-    <title>Bulls & Cows | Minimax</title>
+    <title>Bulls & Cows</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="./css/style.css">
 </head>
+
 <body>
     <main class="game">
-
         <header class="game-header">
-            <div class="logo">B&C</div>
+            <div class="brand">
+                <div class="logo">B&C</div>
 
-            <h1>Bulls <span>&</span> Cows</h1>
-
-            <p class="description">
-                Think of a secret 4-digit number.
-                The computer will try to guess it.
-            </p>
-
-            <div class="difficulty">
-                <span class="status-dot"></span>
-                MINIMAX ALGORITHM
-            </div>
-        </header>
-
-        <section class="game-info">
-            <div class="info-header">
-                <span>COMPUTER'S GUESS</span>
-                <span id="game-status">READY</span>
-            </div>
-
-            <p id="guess" class="guess-number">----</p>
-
-            <div class="attempts">
-                <span>ATTEMPTS</span>
-                <strong id="attempts">0</strong>
-            </div>
-        </section>
-
-        <section class="feedback">
-            <h2>Your Feedback</h2>
-
-            <p class="feedback-description">
-                Tell the computer how many digits are correct.
-            </p>
-
-            <div class="feedback-inputs">
-
-                <div class="input-group">
-                    <label for="bulls">BULLS</label>
-                    <input
-                        id="bulls"
-                        type="number"
-                        min="0"
-                        max="4"
-                        placeholder="0"
-                    >
-                    <span>Correct digit & position</span>
+                <div>
+                    <h1>Bulls <span>&</span> Cows</h1>
+                    <p>Logic & Deduction Game</p>
                 </div>
-
-                <div class="input-group">
-                    <label for="cows">COWS</label>
-                    <input
-                        id="cows"
-                        type="number"
-                        min="0"
-                        max="4"
-                        placeholder="0"
-                    >
-                    <span>Correct digit, wrong position</span>
-                </div>
-
             </div>
 
-            <button id="submit-feedback" class="submit-button">
-                Submit Feedback
-                <span>→</span>
-            </button>
-        </section>
-
-        <div id="message" class="message" role="status" aria-live="polite"></div>
-
-        <section class="history">
-            <div class="history-header">
-                <h2>Guess History</h2>
-                <span id="history-count">0 GUESSES</span>
-            </div>
-
-            <ul id="history-list">
-                <!-- Guess history will be rendered here -->
-            </ul>
-
-            <p id="empty-history">
-                No guesses yet. Let's start!
-            </p>
-        </section>
-
-        <footer class="game-footer">
             <button id="restart" class="restart-button">
                 ↻ New Game
             </button>
+        </header>
 
-            <p>POWERED BY MINIMAX</p>
+        <nav class="game-modes">
+            <button class="mode-button active" data-mode="computer">
+                Computer Guesses
+            </button>
+
+            <button class="mode-button" data-mode="player">
+                You Guess
+            </button>
+
+            <button class="mode-button" data-mode="multiplayer">
+                Player vs Player
+            </button>
+        </nav>
+
+        <section class="game-content" id="game-content"></section>
+
+        <footer class="game-footer">
+            <div class="rule">
+                <span class="bull-dot"></span>
+                <strong>Bull</strong>
+                <span>Correct digit and position</span>
+            </div>
+
+            <div class="rule">
+                <span class="cow-dot"></span>
+                <strong>Cow</strong>
+                <span>Correct digit, wrong position</span>
+            </div>
         </footer>
-
     </main>
 
-    <script type="module" src="js/main.js"></script>
+    <script type="importmap">
+    {
+        "imports": {
+            "./js/models/Player.js": "./js/models/PlayerGame.js"
+        }
+    }
+    </script>
+
+    <script type="module" src="./js/main.js"></script>
 </body>
 </html>

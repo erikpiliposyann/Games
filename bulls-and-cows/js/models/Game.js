@@ -3,6 +3,7 @@ import BullsAndCows from '../logic/BullsAndCows.js';
 import MinimaxSolver from '../logic/MinimaxSolver.js';
 
 export default class Game {
+    // Initialize the game components and start a new session.
     constructor() {
         this.candidateGenerator = new CandidateGenerator();
         this.bullsAndCows = new BullsAndCows();
@@ -18,6 +19,7 @@ export default class Game {
         this.start();
     }
 
+    // Reset the game state and make the first guess.
     start() {
         this.allNumbers = this.candidateGenerator.generate();
         this.candidates = [...this.allNumbers];
@@ -30,6 +32,7 @@ export default class Game {
         return this.getNextGuess();
     }
 
+    // Use minimax to choose the next guess unless only one candidate remains.
     getNextGuess() {
         if (this.isGameOver || this.candidates.length === 0) {
             return null;
@@ -49,6 +52,7 @@ export default class Game {
         return this.currentGuess;
     }
 
+    // Process the player's feedback and narrow down the candidates.
     submitFeedback(bulls, cows) {
         if (this.isGameOver || this.currentGuess === null) {
             return {
@@ -57,6 +61,7 @@ export default class Game {
             };
         }
 
+        // Validate the feedback before updating the game state.
         if (
             !Number.isInteger(bulls) ||
             !Number.isInteger(cows) ||
@@ -78,6 +83,7 @@ export default class Game {
             cows
         });
 
+        // Four bulls mean the computer guessed the correct number.
         if (bulls === 4) {
             this.isGameOver = true;
 
@@ -90,6 +96,7 @@ export default class Game {
             };
         }
 
+        // Keep only the candidates that match the given feedback.
         this.candidates = this.candidates.filter(candidate => {
             const result = this.bullsAndCows.getResult(
                 candidate,
@@ -102,6 +109,7 @@ export default class Game {
             );
         });
 
+        // No remaining candidates means the feedback is inconsistent.
         if (this.candidates.length === 0) {
             this.isGameOver = true;
 
@@ -123,22 +131,27 @@ export default class Game {
         };
     }
 
+    // Return a copy to protect the original history.
     getHistory() {
         return this.history.map(item => ({ ...item }));
     }
 
+    // Return the number of guesses made.
     getAttempts() {
         return this.attempts;
     }
 
+    // Return the computer's current guess.
     getCurrentGuess() {
         return this.currentGuess;
     }
 
+    // Return the number of remaining possibilities.
     getRemainingCandidates() {
         return this.candidates.length;
     }
 
+    // Check whether the game has ended.
     isOver() {
         return this.isGameOver;
     }
